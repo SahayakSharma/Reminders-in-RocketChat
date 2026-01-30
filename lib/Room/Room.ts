@@ -103,7 +103,7 @@ export const findDMWithBotOrCreate = async (
 		.getRoomReader()
 		.getDirectByUsernames([appUser.username, sender.username]);
 
-	if (room === undefined) {
+	if (!room) {
 		const builder = modify
 			.getCreator()
 			.startRoom()
